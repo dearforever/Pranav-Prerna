@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Wedding of Pranav & Prerna</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+    :root {
+        /* Premium Color Palette */
+        --bg-color: #FDFBF7;
+        --text-dark: #2C1E16;
+        --gold-primary: #C5A059;
+        --gold-light: #E8D399;
+        --wood-dark: #3E2723;
+        
+        --font-serif: 'Playfair Display', serif;
+        --font-sans: 'Montserrat', sans-serif;
+        --font-script: 'Great Vibes', cursive;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-dark);
+        font-family: var(--font-serif);
+        overflow-x: hidden;
+    }
+
+    body.locked { overflow: hidden; height: 100vh; }
+
+    /* =========================================
+       1. HERO & VIDEO ANIMATION SECTION
+       ========================================= */
+    #hero {
+        position: relative;
+        height: 100svh;
+        width: 100vw;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background: #000;
+    }
+
+    #bg-video {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        z-index: 1;
+    }
+
+    /* Dark overlay for text readability, fades in with text */
+    #hero-gradient {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(circle at center, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.65) 100%);
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 2s ease;
+        pointer-events: none;
+    }
+
+    /* ENTRANCE UI (Knock Button) */
+    #entrance-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: rgba(0, 0, 0, 0.4);
+        transition: opacity 0.8s ease;
+        padding: 20px;
+        text-align: center;
+    }
+
+    #entrance-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+    .knock-btn {
+        background: transparent;
+        border: 1px solid var(--gold-light);
+        color: var(--gold-light);
+        padding: 15px 40px;
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        border-radius: 50px;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.4s ease;
+        box-shadow: 0 0 20px rgba(197, 160, 89, 0.2);
+    }
+
+    .knock-btn:hover {
+        background: rgba(197, 160, 89, 0.3);
+        box-shadow: 0 0 30px rgba(197, 160, 89, 0.6);
+    }
+
+    .ripple {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+        border: 1px solid var(--gold-light);
+        border-radius: 50%;
+        animation: rippleAnim 2s infinite ease-out;
+        pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(2.5); opacity: 0; }
+    }
+
+    /* HERO TEXT (Hidden initially) */
+    #hero-content {
+        position: relative;
+        z-index: 5;
+        text-align: center;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 2s ease, transform 2s ease;
+        padding: 0 20px;
+    }
+
+    #hero-content.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .hero-subtitle {
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--gold-light);
+        text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        margin-bottom: 10px;
+    }
+
+    .hero-names {
+        font-family: var(--font-script);
+        font-size: clamp(4rem, 14vw, 8rem);
+        color: #fff;
+        line-height: 1.05;
+        margin: 10px 0;
+        font-weight: 400;
+        text-shadow: 0 4px 20px rgba(0,0,0,0.7);
+    }
+
+    .hero-date {
+        font-family: var(--font-serif);
+        font-size: 1.15rem;
+        letter-spacing: 3px;
+        color: #fff;
+        margin-top: 18px;
+        text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    }
+
+    .scroll-indicator {
+        position: absolute;
+        bottom: 40px;
+        z-index: 5;
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+        color: var(--gold-light);
+        opacity: 0;
+        transition: opacity 2s ease 1s;
+    }
+    #hero-content.visible ~ .scroll-indicator {
+        opacity: 1;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-10px); }
+        60% { transform: translateY(-5px); }
+    }
+
+    /* =========================================
+       2. MAIN WEBSITE CONTENT
+       ========================================= */
+    #main-website {
+        display: none;
+        opacity: 0;
+        transition: opacity 1.5s ease;
+    }
+
+    .section {
+        padding: 90px 20px;
+        text-align: center;
+        max-width: 1050px;
+        margin: 0 auto;
+    }
+
+    h2.section-title {
+        font-family: var(--font-serif);
+        font-size: clamp(2.2rem, 6vw, 3.5rem);
+        color: var(--wood-dark);
+        margin-bottom: 20px;
+        font-weight: 400;
+    }
+
+    .subtitle {
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: var(--gold-primary);
+        margin-bottom: 10px;
+    }
+
+    p.body-text {
+        font-family: var(--font-sans);
+        font-size: 1.02rem;
+        line-height: 1.8;
+        color: #555;
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto 30px;
+    }
+
+    .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 35px 0;
+        gap: 15px;
+    }
+    .divider::before, .divider::after {
+        content: "";
+        width: 60px;
+        height: 1px;
+        background: var(--gold-primary);
+    }
+    .divider-icon {
+        color: var(--gold-primary);
+        font-size: 1.2rem;
+    }
+
+    /* Couple & Parents Blessing Card */
+    .family-wrapper {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 30px;
+        margin-top: 45px;
+        padding: 45px 30px;
+        background: #fff;
+        border: 1px solid rgba(197, 160, 89, 0.35);
+        border-radius: 16px;
+        box-shadow: 0 12px 35px rgba(0, 0, 0, 0.04);
+    }
+
+    .family-block h3 {
+        font-family: var(--font-script);
+        font-size: 3.4rem;
+        color: var(--wood-dark);
+        font-weight: 400;
+        margin-bottom: 8px;
+        line-height: 1.1;
+    }
+
+    .family-relation {
+        font-family: var(--font-sans);
+        font-size: 0.75rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: var(--gold-primary);
+        margin-bottom: 10px;
+    }
+
+    .parents-name {
+        font-family: var(--font-serif);
+        font-size: 1.1rem;
+        color: var(--text-dark);
+        line-height: 1.6;
+    }
+
+    .family-amp {
+        font-family: var(--font-script);
+        font-size: 3.5rem;
+        color: var(--gold-primary);
+        line-height: 1;
+    }
+
+    /* Premium Gallery Grid (Balanced for 2 Couple Photos) */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 30px;
+        max-width: 760px;
+        margin: 50px auto 0;
+    }
+
+    .gallery-item {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        aspect-ratio: 4/5;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        transition: transform 0.5s ease;
+        border: 4px solid #fff;
+    }
+
+    .gallery-item:hover {
+        transform: translateY(-10px);
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.8s ease;
+    }
+
+    .gallery-item:hover img {
+        transform: scale(1.05);
+    }
+
+    .gallery-item:nth-child(even) {
+        transform: translateY(25px);
+    }
+    .gallery-item:nth-child(even):hover {
+        transform: translateY(15px);
+    }
+
+    /* Event Cards */
+    .event-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+        margin-top: 40px;
+    }
+
+    .event-card {
+        background: #fff;
+        padding: 45px 28px;
+        border-radius: 16px;
+        border: 1px solid rgba(197, 160, 89, 0.35);
+        box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .event-card.featured {
+        background-color: var(--wood-dark);
+        color: #fff;
+        border-color: var(--gold-primary);
+    }
+
+    .event-card h3 {
+        font-family: var(--font-script);
+        color: var(--wood-dark);
+        font-size: 3.1rem;
+        margin: 8px 0 16px;
+        font-weight: 400;
+        line-height: 1.1;
+    }
+
+    .event-card.featured h3 {
+        color: var(--gold-light);
+    }
+
+    .event-time {
+        font-family: var(--font-sans);
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--gold-primary);
+        margin-bottom: 14px;
+    }
+
+    .event-card.featured .event-time {
+        color: var(--gold-light);
+    }
+
+    .event-venue {
+        font-family: var(--font-sans);
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: #555;
+        font-weight: 400;
+        margin-bottom: 22px;
+    }
+
+    .event-card.featured .event-venue {
+        color: #f0ebe1;
+    }
+
+    .map-link {
+        display: inline-block;
+        font-family: var(--font-sans);
+        font-size: 0.72rem;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--wood-dark);
+        border: 1px solid var(--gold-primary);
+        padding: 9px 20px;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+    }
+
+    .map-link:hover {
+        background: var(--gold-primary);
+        color: #fff;
+    }
+
+    .event-card.featured .map-link {
+        color: var(--gold-light);
+        border-color: var(--gold-light);
+    }
+
+    .event-card.featured .map-link:hover {
+        background: var(--gold-light);
+        color: var(--wood-dark);
+    }
+
+    /* Button */
+    .action-btn {
+        display: inline-block;
+        background: var(--wood-dark);
+        color: #fff;
+        padding: 18px 45px;
+        font-family: var(--font-sans);
+        font-size: 0.85rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-radius: 40px;
+        transition: background 0.3s ease, transform 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+
+    .action-btn:hover {
+        background: var(--gold-primary);
+        transform: translateY(-2px);
+    }
+
+    .footer-signoff {
+        margin-top: 55px;
+        font-family: var(--font-script);
+        font-size: 2.6rem;
+        color: var(--gold-primary);
+    }
+
+    /* Audio Icon */
+    #music-toggle {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        width: 50px;
+        height: 50px;
+        background: var(--gold-primary);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        z-index: 100;
+        cursor: pointer;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        display: none;
+        font-size: 1.2rem;
+    }
+    
+    /* Fade In Animation for scroll */
+    .fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: opacity 1s ease, transform 1s ease;
+    }
+    .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+        .family-wrapper {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 35px 20px;
+        }
+        .gallery-item:nth-child(even) { transform: translateY(0); }
+        .gallery-item:nth-child(even):hover { transform: translateY(-10px); }
+    }
+</style>
+</head>
+<body class="locked">
+
+    <!-- 1. HERO & ENTRANCE SECTION -->
+    <header id="hero">
+        <!-- Closed Wooden Doors Video -->
+        <video id="bg-video" playsinline muted preload="auto">
+            <source src="https://www.image2url.com/r2/default/videos/1793030181437-91d51a34-b85c-428e-a0be-651e116e1b16.mp4#t=0.1" type="video/mp4">
+        </video>
+        
+        <!-- Dark gradient that fades in later to make text readable -->
+        <div id="hero-gradient"></div>
+
+        <!-- The Knock Button Overlay -->
+        <div id="entrance-overlay">
+            <div class="hero-subtitle" style="color: var(--bg-color);">The Wedding Of</div>
+            <h2 style="font-family: var(--font-script); color: var(--gold-light); font-size: clamp(3.2rem, 11vw, 4.5rem); margin-bottom: 30px; font-weight: 400;">Pranav & Prerna</h2>
+            <div style="position: relative; display: flex; justify-content: center; align-items: center;">
+                <div class="ripple"></div>
+                <button class="knock-btn" id="knock-btn">Knock to Enter</button>
+            </div>
+        </div>
+
+        <!-- The Hero Text (Appears after 9 seconds) -->
+        <div id="hero-content">
+            <div class="hero-subtitle">Together with their families</div>
+            <h1 class="hero-names">Pranav & Prerna</h1>
+            <p class="hero-subtitle" style="margin-top: 15px; font-size: 0.85rem;">Invite you to their wedding celebration</p>
+            <p class="hero-date">5th February 2027 • Nagpur</p>
+        </div>
+        
+        <div class="scroll-indicator">SCROLL DOWN ↓</div>
+    </header>
+
+    <!-- Music Button -->
+    <button id="music-toggle" aria-label="Toggle Background Music">⏸</button>
+
+    <!-- 2. MAIN WEBSITE CONTENT -->
+    <main id="main-website">
+        
+        <!-- WELCOME & FAMILIES SECTION -->
+        <section class="section">
+            <div class="subtitle fade-up">With the Blessings of Our Families</div>
+            <h2 class="section-title fade-up">Welcome</h2>
+            <div class="divider fade-up"><span class="divider-icon">✦</span></div>
+            <p class="body-text fade-up">
+                We joyfully invite you to celebrate the beginning of our forever. Your love, prayers, and presence will make our wedding celebration truly unforgettable.
+            </p>
+
+            <div class="family-wrapper fade-up">
+                <div class="family-block">
+                    <h3>Pranav</h3>
+                    <div class="family-relation">Son of</div>
+                    <p class="parents-name">Mrs. Seema &amp; Mr. Ravindra Athawale</p>
+                </div>
+
+                <div class="family-amp">&amp;</div>
+
+                <div class="family-block">
+                    <h3>Prerna</h3>
+                    <div class="family-relation">Daughter of</div>
+                    <p class="parents-name">Mrs. Dorthy &amp; Mr. Sudhir Bhandarkar</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY SECTION (2 Couple Images) -->
+        <section class="section" style="background-color: #F8F5EE; max-width: 100%;">
+            <div style="max-width: 1000px; margin: 0 auto;">
+                <div class="subtitle fade-up">Glimpses of Us</div>
+                <h2 class="section-title fade-up">Our Memories</h2>
+                <div class="divider fade-up"><span class="divider-icon">❀</span></div>
+                
+                <div class="gallery-grid">
+                    <div class="gallery-item fade-up">
+                        <img src="https://i.ibb.co/vthd00y/IMG-20261127-WA0013.jpg" alt="Pranav and Prerna 1" loading="lazy">
+                    </div>
+                    <div class="gallery-item fade-up">
+                        <img src="https://i.ibb.co/Kpg2BJXB/IMG-20261127-WA0014.jpg" alt="Pranav and Prerna 2" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ITINERARY / CELEBRATIONS SECTION -->
+        <section class="section">
+            <div class="subtitle fade-up">The Schedule</div>
+            <h2 class="section-title fade-up">Celebrations</h2>
+            <div class="divider fade-up"><span class="divider-icon">✧</span></div>
+
+            <div class="event-container">
+                <!-- EVENT 1: SANGEET -->
+                <div class="event-card fade-up">
+                    <div>
+                        <div class="subtitle">3rd February 2027</div>
+                        <h3>Sangeet</h3>
+                        <div class="event-time">6:00 PM Onwards</div>
+                        <p class="event-venue">
+                            <strong>Daulat Celebration</strong><br>
+                            Nagpur
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Daulat+Celebration+Nagpur" target="_blank" rel="noopener" class="map-link">View Location</a>
+                </div>
+
+                <!-- EVENT 2: HALDI -->
+                <div class="event-card fade-up">
+                    <div>
+                        <div class="subtitle">4th February 2027</div>
+                        <h3>Haldi</h3>
+                        <div class="event-time">12:30 PM Onwards</div>
+                        <p class="event-venue">
+                            <strong>Daulat Celebration</strong><br>
+                            Nagpur
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Daulat+Celebration+Nagpur" target="_blank" rel="noopener" class="map-link">View Location</a>
+                </div>
+
+                <!-- EVENT 3: MEHENDI -->
+                <div class="event-card fade-up">
+                    <div>
+                        <div class="subtitle">4th February 2027</div>
+                        <h3>Mehendi</h3>
+                        <div class="event-time">3:30 PM Onwards</div>
+                        <p class="event-venue">
+                            <strong>Daulat Celebration</strong><br>
+                            Nagpur
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Daulat+Celebration+Nagpur" target="_blank" rel="noopener" class="map-link">View Location</a>
+                </div>
+
+                <!-- EVENT 4: WEDDING (FEATURED) -->
+                <div class="event-card featured fade-up">
+                    <div>
+                        <div class="subtitle" style="color: var(--gold-light);">5th February 2027</div>
+                        <h3>Wedding</h3>
+                        <div class="event-time">4:00 PM</div>
+                        <p class="event-venue">
+                            <strong>All Saints Cathedral CNI Church</strong><br>
+                            Opp. Liberty Cinema, Civil Lines, Nagpur
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=All+Saints+Cathedral+CNI+Church+Civil+Lines+Nagpur" target="_blank" rel="noopener" class="map-link">View Location</a>
+                </div>
+
+                <!-- EVENT 5: RECEPTION (FEATURED) -->
+                <div class="event-card featured fade-up">
+                    <div>
+                        <div class="subtitle" style="color: var(--gold-light);">5th February 2027</div>
+                        <h3>Reception</h3>
+                        <div class="event-time">7:00 PM Onwards</div>
+                        <p class="event-venue">
+                            <strong>Swaraj Farms</strong><br>
+                            Pitesur, Godhani (Railway), Nagpur
+                        </p>
+                    </div>
+                    <a href="https://www.google.com/maps/search/?api=1&query=Swaraj+Farms+Pitesur+Godhani+Railway+Nagpur" target="_blank" rel="noopener" class="map-link">View Location</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- RSVP & FOOTER -->
+        <section class="section" style="padding-bottom: 120px;">
+            <div class="subtitle fade-up">Kindly Respond</div>
+            <h2 class="section-title fade-up">Be Our Guest</h2>
+            <div class="divider fade-up"><span class="divider-icon">✦</span></div>
+            <p class="body-text fade-up" style="margin-bottom: 35px;">
+                Your presence will add magic to our special day. Kindly confirm your attendance via WhatsApp.
+            </p>
+            <a href="https://wa.me/919011841243?text=Hello!%20We%20are%20delighted%20to%20RSVP%20for%20Pranav%20%26%20Prerna's%20Wedding%20celebration." target="_blank" rel="noopener" class="action-btn fade-up" id="rsvp-btn">Send RSVP</a>
+            <div class="footer-signoff fade-up">Pranav &amp; Prerna</div>
+        </section>
+
+    </main>
+
+<script>
+    // Premium Romantic Acoustic Audio
+    const bgMusic = new Audio("https://cdn.pixabay.com/audio/2022/01/18/audio_d0a13f69d2.mp3");
+    bgMusic.loop = true;
+
+    const bgVideo = document.getElementById('bg-video');
+    const knockBtn = document.getElementById('knock-btn');
+    const entranceOverlay = document.getElementById('entrance-overlay');
+    const heroContent = document.getElementById('hero-content');
+    const heroGradient = document.getElementById('hero-gradient');
+    const mainWebsite = document.getElementById('main-website');
+    const musicBtn = document.getElementById('music-toggle');
+    const body = document.body;
+
+    let isStarted = false;
+
+    // Handle "Knock to Enter" Interaction
+    knockBtn.addEventListener('click', () => {
+        if (isStarted) return;
+        isStarted = true;
+
+        // 1. Hide the Knock UI
+        entranceOverlay.classList.add('hidden');
+        
+        // 2. Play Audio
+        bgMusic.play().then(() => {
+            musicBtn.textContent = '⏸';
+        }).catch(e => {
+            console.log("Audio play failed:", e);
+            musicBtn.textContent = '♪';
+        });
+        musicBtn.style.display = 'block';
+
+        // 3. Play Video (Doors Opening)
+        bgVideo.play();
+
+        // 4. Exactly 9 Seconds Timer
+        setTimeout(() => {
+            // Freeze the video
+            bgVideo.pause();
+            
+            // Show dark gradient so text is readable over the bright garden
+            heroGradient.style.opacity = '1';
+            
+            // Fade in Hero Text
+            heroContent.classList.add('visible');
+            
+            // Show the rest of the website and unlock scrolling
+            mainWebsite.style.display = 'block';
+            
+            // Small delay to allow CSS transition to work on display:block element
+            setTimeout(() => {
+                mainWebsite.style.opacity = '1';
+                body.classList.remove('locked');
+                initScrollAnimations();
+            }, 50);
+
+        }, 9000);
+    });
+
+    // Music Toggle Logic
+    musicBtn.addEventListener('click', () => {
+        if (bgMusic.paused) {
+            bgMusic.play();
+            musicBtn.textContent = '⏸';
+        } else {
+            bgMusic.pause();
+            musicBtn.textContent = '♪';
+        }
+    });
+
+    // Scroll Fade-up Animations
+    function initScrollAnimations() {
+        const fadeElements = document.querySelectorAll('.fade-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15 });
+
+        fadeElements.forEach(el => observer.observe(el));
+    }
+</script>
+</body>
+</html>
